@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".ui.fragment.PushFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/clHeader"
         android:layout_width="match_parent"
         android:layout_height="55dp"
-        android:gravity="center_vertical"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:elevation="6dp"
         android:background="@color/iOSGreen"
-        android:orientation="horizontal">
+        android:elevation="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/ivBack"
@@ -25,15 +25,15 @@
             android:layout_height="50dp"
             android:padding="15dp"
             android:src="@drawable/svg_back"
-            app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:text="推送设置"
+            android:layout_marginStart="10dp"
+            android:text="邮件运行检测"
             android:textColor="@color/white"
             android:textSize="17sp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -46,77 +46,35 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/clHeader"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/clHeader">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="8dp">
-
-            <EditText
-                android:id="@+id/etTargetRegId"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:singleLine="true"
-                android:inputType="textVisiblePassword"
-                android:hint="输入推送目标的注册 ID"
-                style="@style/Widget.AppCompat.EditText" />
-
-            <Button
-                android:id="@+id/btnCheck"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/sky"
-                android:text="推送检查指令（会点亮屏幕）" />
-
-            <Button
-                android:id="@+id/btnStatus"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/cyan"
-                android:text="推送获取电量状态（不会亮屏）" />
-
-            <Button
-                android:id="@+id/btnScreenShot"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/orange"
-                android:text="推送截屏指令（会亮屏）" />
-
-            <Button
-                android:id="@+id/btnPush"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/weChatGreen"
-                android:text="推送打开钉钉指令" />
+            android:padding="12dp">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="邮件检测（不使用极光推送）"
-                android:textSize="16sp" />
+                android:text="发送“检测running”测试邮件，用于确认目标手机是否正常监听网易邮箱大师通知。"
+                android:textSize="15sp" />
 
             <EditText
                 android:id="@+id/etMailTarget"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="B 手机接收邮件的邮箱地址"
                 android:inputType="textEmailAddress"
-                android:singleLine="true"
-                android:hint="B 手机接收邮件的邮箱地址" />
+                android:singleLine="true" />
 
             <Button
                 android:id="@+id/btnMailRunning"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:text="发送“检测running”测试邮件" />
         </LinearLayout>
     </ScrollView>

@@ -1,0 +1,4 @@
+# Copy to heartbeat.local.properties for a private build.
+# Prefer an HTTPS reverse proxy in production.
+url=https://your-domain.example/api/heartbeat
+token=replace-with-a-long-random-token

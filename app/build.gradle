@@ -5,23 +5,7 @@ plugins {
     id 'kotlin-kapt'
 }
 
-// Private credentials stay in an ignored local file or CI environment variables.
-def jpushProperties = new Properties()
-def jpushFile = rootProject.file('jpush.local.properties')
-if (jpushFile.exists()) {
-    jpushFile.withInputStream { jpushProperties.load(it) }
-}
-def jpushValue = { String name ->
-    def value = System.getenv(name) ?: jpushProperties.getProperty(name)
-    if (!value?.trim()) {
-        throw new GradleException("Missing ${name}: configure jpush.local.properties or an environment variable")
-    }
-    return value
-}
-def jpushAppKey = jpushValue('JPUSH_APPKEY')
-def jpushMasterSecret = jpushValue('JPUSH_MASTER_SECRET')
-
-// Optional defaults for private builds. Never commit mail.local.properties.
+// Optional defaults for private builds. Never commit mail.local.properties or heartbeat.local.properties.
 def mailProperties = new Properties()
 def mailFile = rootProject.file('mail.local.properties')
 if (mailFile.exists()) {
@@ -30,16 +14,23 @@ if (mailFile.exists()) {
 def defaultSender = mailProperties.getProperty('sender.email', '')
 def defaultAuth = mailProperties.getProperty('sender.auth', '')
 def defaultReceiver = mailProperties.getProperty('receiver.email', defaultSender)
+def heartbeatProperties = new Properties()
+def heartbeatFile = rootProject.file('heartbeat.local.properties')
+if (heartbeatFile.exists()) {
+    heartbeatFile.withInputStream { heartbeatProperties.load(it) }
+}
+def heartbeatUrl = System.getenv('HEARTBEAT_URL') ?: heartbeatProperties.getProperty('url', '')
+def heartbeatToken = System.getenv('HEARTBEAT_TOKEN') ?: heartbeatProperties.getProperty('token', '')
 
 android {
     compileSdk 33
     defaultConfig {
-        applicationId "xcom.abc.autoding"
-        buildConfigField 'String', 'JPUSH_APPKEY', groovy.json.JsonOutput.toJson(jpushAppKey)
-        buildConfigField 'String', 'JPUSH_MASTER_SECRET', groovy.json.JsonOutput.toJson(jpushMasterSecret)
+        applicationId "com.wxy.dailynote"
         buildConfigField 'String', 'DEFAULT_MAIL_SENDER', groovy.json.JsonOutput.toJson(defaultSender)
         buildConfigField 'String', 'DEFAULT_MAIL_AUTH', groovy.json.JsonOutput.toJson(defaultAuth)
         buildConfigField 'String', 'DEFAULT_MAIL_RECEIVER', groovy.json.JsonOutput.toJson(defaultReceiver)
+        buildConfigField 'String', 'HEARTBEAT_URL', groovy.json.JsonOutput.toJson(heartbeatUrl)
+        buildConfigField 'String', 'HEARTBEAT_TOKEN', groovy.json.JsonOutput.toJson(heartbeatToken)
         minSdkVersion 23
         targetSdkVersion 33
         versionCode 18
@@ -51,21 +42,9 @@ android {
         }
 
         manifestPlaceholders = [
-                JPUSH_PKGNAME : applicationId,
-                JPUSH_APPKEY : jpushAppKey, //JPush 上注册的包名对应的 Appkey.
-                JPUSH_CHANNEL : "jpush", //暂时填写默认值即可.
                 VERSION_NAME : versionName,
                 CHANNEL : 'self',
-                DEBUG : true,
-                MEIZU_APPKEY : "MZ-魅族的APPKEY",
-                MEIZU_APPID : "MZ-魅族的APPID",
-                XIAOMI_APPID : "MI-小米的APPID",
-                XIAOMI_APPKEY : "MI-小米的APPKEY",
-                OPPO_APPKEY : "OP-oppo的APPKEY",
-                OPPO_APPID : "OP-oppo的APPID",
-                OPPO_APPSECRET : "OP-oppo的APPSECRET",
-                VIVO_APPKEY : "vivo的APPKEY",
-                VIVO_APPID : "vivo的APPID"
+                DEBUG : true
         ]
     }
 
@@ -112,7 +91,7 @@ android {
     greendao {
         schemaVersion 1//数据库版本号
         targetGenDir 'src/main/java'//设置DaoMaster、DaoSession、Dao目录
-        daoPackage 'xcom.abc.autoding.greendao'//设置DaoMaster、DaoSession、Dao包名
+        daoPackage 'com.wxy.dailynote.greendao'//设置DaoMaster、DaoSession、Dao包名
     }
 
     buildFeatures {
@@ -120,7 +99,7 @@ android {
         dataBinding true
         buildConfig true
     }
-    namespace 'com.pengxh.autodingding'
+    namespace 'com.wxy.dailynote'
     lint {
         checkReleaseBuilds false
     }
@@ -179,7 +158,6 @@ dependencies {
     //数据库框架
     implementation 'org.greenrobot:greendao:3.3.0'
     implementation "com.blankj:utilcodex:1.30.5"
-    // JPush 6.3.0 and its matching JCore 5.6.0 are bundled in app/libs.
     //无障碍
     implementation 'com.github.Krosxx:Android-Auto-Api:4.1.2'
 

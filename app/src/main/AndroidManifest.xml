@@ -5,7 +5,6 @@
     <!--亮屏和解锁-->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.DISABLE_KEYGUARD" />
-    <uses-permission android:name="xcom.abc.autoding.permission.JPUSH_MESSAGE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -14,6 +13,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <queries>
         <package android:name="com.alibaba.android.rimet"/>
     </queries>
@@ -53,34 +53,17 @@
             android:name=".service.NotificationMonitorService"
             android:enabled="true"
             android:exported="false"
-            android:label="自动打开通知监听服务"
+            android:label="日常笔记通知服务"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
-            </intent-filter>
-        </service>
-        <service android:name=".service.PushService"
-            android:enabled="true"
-            android:exported="false"
-            android:process=":pushcore">
-            <intent-filter>
-                <action android:name="cn.jiguang.user.service.action" />
             </intent-filter>
         </service>
         <service android:name=".service.PushKeepAliveService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="dataSync"
-            android:process=":pushcore" />
-        <receiver android:name=".service.PushCoreService"
-            android:enabled="true"
-            android:exported="true"
-            android:permission="xcom.abc.autoding.permission.JPUSH_MESSAGE">
-            <intent-filter>
-                <action android:name="cn.jpush.android.intent.SERVICE_MESSAGE" />
-                <category android:name="xcom.abc.autoding" />
-            </intent-filter>
-        </receiver>
+            android:process=":sync" />
         <service android:name=".service.BaseAccessibilityService"
             android:description="@string/base_ser_desc"
             android:label="@string/base_ser_desc"
@@ -116,6 +99,16 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.PHONE_STATE" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".service.KeepAliveAlarmReceiver"
+            android:enabled="true"
+            android:exported="true"
+            android:process=":sync">
+            <intent-filter>
+                <action android:name="com.wxy.dailynote.ACTION_WS_WATCHDOG" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
     </application>

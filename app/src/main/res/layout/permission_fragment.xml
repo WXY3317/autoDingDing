@@ -7,7 +7,7 @@
 
         <variable
             name="vm"
-            type="com.pengxh.autodingding.ui.fragment.PermissionVM" />
+            type="com.wxy.dailynote.ui.fragment.PermissionVM" />
     </data>
 
     <LinearLayout
